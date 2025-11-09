@@ -1,0 +1,29 @@
+version: "3.8"
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - USE_GEE=true
+      # NOTE: For GEE to work inside Docker, you must set up Application Default Credentials or mount a service account key.
+      # The code will log a warning and fall back to synthetic data if GEE initialization fails.
+    volumes:
+      # Mount the app folder for development changes
+      - ./backend/app:/app/app
+      # Optional: Mount model path to persist training
+      - backend_model:/app
+
+      # 🌟 CRITICAL FIX: Mount GEE credentials from host to container 🌟
+      # The GEE client inside the container expects credentials at /root/.config/earthengine
+      - ~/.config/earthengine:/root/.config/earthengine:ro 
+      # The ':ro' at the end means read-only, which is best practice.
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  backend_model:

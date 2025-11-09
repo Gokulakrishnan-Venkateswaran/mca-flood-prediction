@@ -1,0 +1,112 @@
+/* Basic global styles for the flood prediction dashboard - Converted to CSS */
+/* SCSS variables are replaced with hardcoded values or Bootstrap classes */
+.map-container {
+    height: 75vh;
+    width: 100%;
+}
+  
+.navbar {
+    background-color: #0d47a1 !important; /* Replacing $primary-color */
+}
+
+.jumbotron {
+    padding: 2rem 1rem;
+    margin-bottom: 2rem;
+    background-color: #e9ecef;
+    border-radius: .3rem;
+}
+
+.control-panel {
+    background: white;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin-bottom: 1rem;
+}
+
+.map-view-card {
+    border: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Re-add the crucial global/root styles */
+html, body, #root {
+    height: 100%;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6fa; /* Replacing $secondary-color */
+}
+
+/*
+ * 1. BASIC STYLING for the footer element
+ */
+ .footer {
+    /* Set the background and text color */
+    background-color: #343a40; /* Dark Bootstrap-like color */
+    color: #f8f9fa; /* Light text color */
+    
+    /* Center the text and add padding */
+    text-align: center;
+    padding: 15px 0;
+    
+    /* Set font size and weight */
+    font-size: 0.9rem;
+    font-weight: 300;
+    
+    /* Ensure it spans the full width */
+    width: 100%; 
+    
+    /* Add a subtle top border */
+    border-top: 1px solid #495057;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000; 
+}
+
+/*
+ * 2. STICKY BOTTOM MECHANISM (using flexbox on the body/root container)
+ * This is crucial for making the footer stick when content is short.
+ */
+
+/* Target the main application container (often 'body' or a root div like '#root') */
+html, body, #root, .App { /* Ensure these selectors cover your whole app structure */
+    height: 100%;
+    margin: 0;
+}
+
+/* The main content wrapper needs flex-grow to push the footer down */
+.page-container { 
+    /* You must wrap your content (everything EXCEPT the header and footer) 
+       in a single div with this class. */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Ensures the container is at least viewport height */
+}
+
+.content-wrap {
+    /* This section (your main view content) takes up all available space */
+    flex-grow: 1;
+}
+
+/* * 3. FINAL FOOTER POSITIONING (optional, if fixed position is desired)
+ * If you want the footer FIXED to the bottom of the viewport (always visible, 
+ * regardless of scroll), use this instead of the flexbox method:
+ */
+/*
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000; 
+    background-color: #343a40; 
+    color: #f8ffa;
+    padding: 15px 0;x
+    text-align: center;
+}
+*/
+.bold {
+    font-weight: 800;
+}
